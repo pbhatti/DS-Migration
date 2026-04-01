@@ -1,0 +1,19 @@
+{
+  "name": "ds-migration-audit",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "audit": "node src/audit-storybook-notion.js",
+    "audit:dry-run": "node src/audit-storybook-notion.js --dry-run",
+    "audit:no-slack": "node src/audit-storybook-notion.js --no-slack",
+    "audit:no-chart": "node src/audit-storybook-notion.js --no-chart",
+    "sync:figma": "node src/sync-figma-to-notion.js",
+    "fill-task-ids": "node src/fill-task-ids.js",
+    "classify:type": "node src/classify-component-type.js",
+    "classify:type:dry-run": "node src/classify-component-type.js --dry-run"
+  },
+  "dependencies": {
+    "@notionhq/client": "^2.2.15",
+    "dotenv": "^16.4.5"
+  }
+}
