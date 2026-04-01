@@ -6,7 +6,7 @@ const FIGMA_FILE_KEY = process.env.FIGMA_FILE_KEY;
 const NOTION_TOKEN = process.env.NOTION_TOKEN;
 const NOTION_DATABASE_ID = process.env.NOTION_DATABASE_ID;
 
-const TARGET_PAGES = ["Atoms", "Molecules"];
+const TARGET_PAGES = ["Atoms", "Molecules", "Organisms"];
 
 if (!FIGMA_ACCESS_TOKEN || !FIGMA_FILE_KEY) {
   throw new Error("Missing FIGMA_ACCESS_TOKEN or FIGMA_FILE_KEY in .env");
@@ -139,7 +139,9 @@ async function main() {
 
   console.log("Fetching Figma file...");
   const artboards = await fetchFigmaArtboards(FIGMA_FILE_KEY, FIGMA_ACCESS_TOKEN);
-  console.log(`Found ${artboards.size} artboards from Atoms and Molecules.`);
+  console.log(
+    `Found ${artboards.size} unique artboards from Atoms, Molecules, and Organisms.`
+  );
 
   console.log("Fetching existing Notion rows...");
   const notionPages = await queryAllDatabasePages(NOTION_DATABASE_ID);

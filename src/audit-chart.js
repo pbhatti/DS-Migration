@@ -1,7 +1,13 @@
 /**
  * Categories match the Notion database chart (Type select + empty → No Type).
  */
-export const CHART_TYPE_CATEGORIES = ["Molecules", "Atoms", "not defined", "No Type"];
+export const CHART_TYPE_CATEGORIES = [
+  "Molecules",
+  "Atoms",
+  "Organisms",
+  "not defined",
+  "No Type"
+];
 
 /**
  * Map a Notion Type select value to a chart bucket (same labels as Notion chart).
@@ -20,6 +26,9 @@ export function notionTypeToCategory(selectName) {
   }
   if (lower === "atoms") {
     return "Atoms";
+  }
+  if (lower === "organisms") {
+    return "Organisms";
   }
   if (lower === "not defined") {
     return "not defined";
